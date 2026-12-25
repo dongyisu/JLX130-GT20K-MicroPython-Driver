@@ -91,8 +91,6 @@ ROM 的 JEDEC ID 为 `5E 40 15`，容量为 2 MiB（`0x000000–0x1FFFFF`）。�
 
 用户已明确辨认并确认 8 个码位（`B0A1`、`B0FE`、`B1A1`、`B9FA`、`CEC4`、`D6D0`、`D7F9`、`D8A1`）在四种尺寸都正确，共 32 个字形实例；另有 144 个每行首尾码位的四尺寸图案均已在屏幕显示。144 个边界样本支持 GB2312 汉字区按固定字节数连续寻址的模型，但未逐一辨认这些边界图案，也未验证各行中间的 6,624 个码位，因此不能说 6,768 个汉字都已逐字确认；其他 ROM 区域和字库仍未完整识别。
 
-## 固件下载与刷写
-
-### 1. 下载最新固件
-```powershell
-.\Get-Esp32MicroPython.ps1
+## 参考资料
+http://www.jlxlcd.cn/upload/file/20200824151706863.pdf
+<img width="760" height="667" alt="image" src="https://github.com/user-attachments/assets/3113d854-9dda-42d9-8343-2fa74db3843b" />
