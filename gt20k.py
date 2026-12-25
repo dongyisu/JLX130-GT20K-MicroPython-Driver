@@ -10,14 +10,14 @@ from machine import Pin
 ROM_SIZE = 2 * 1024 * 1024
 JEDEC_ID = b"\x5E\x40\x15"
 
-# Printable ASCII 8x16 glyph table; each character occupies 16 bytes.
-# 可打印 ASCII 8×16 字模表；每个字符占 16 字节。
-ASCII_BASE = 0x1DD57E
+# ASCII 8x16 table start from the GT20K specification; each slot is 16 bytes.
+# GT20K 规格中 8×16 ASCII 字模表起始地址；每个字模槽位占 16 字节。
+ASCII_BASE = 0x1DD780
 ASCII_GLYPH_WIDTH = 8
 ASCII_GLYPH_HEIGHT = 16
 ASCII_GLYPH_BYTES = 16
 ASCII_MIN_CODE = 0x20
-ASCII_MAX_CODE = 0x7E
+ASCII_MAX_CODE = 0x7F
 
 # GB2312 code and per-size ROM addresses for the verified anchor character "中".
 # 已验证锚点汉字“中”的 GB2312 编码及各字号 ROM 地址。
@@ -180,14 +180,14 @@ class GT20KFontROM:
         return jedec_id
 
     def ascii_glyph_address(self, code):
-        """Return the ROM address of one printable ASCII 8x16 glyph.
-        返回一个可打印 ASCII 8×16 字模在 ROM 中的地址。
+        """Return the ROM address of one character in the 96-slot ASCII table.
+        返回 96 字符 ASCII 表中一个字符的 ROM 地址。
         """
         if not (ASCII_MIN_CODE <= code <= ASCII_MAX_CODE):
             raise ValueError(
-                "ASCII code must be printable (0x20-0x7E): 0x%02X" % code
+                "ASCII table code must be 0x20-0x7F: 0x%02X" % code
             )
-        return ASCII_BASE + code * ASCII_GLYPH_BYTES
+        return ASCII_BASE + (code - ASCII_MIN_CODE) * ASCII_GLYPH_BYTES
 
     def hanzi_glyph_address(self, code, size):
         """Return a GB2312 symbol/Hanzi address using the Zhong anchor.
@@ -209,8 +209,8 @@ class GT20KFontROM:
         )
 
     def read_ascii_glyph(self, code):
-        """Read one verified printable ASCII 8x16 row-packed bitmap.
-        读取一个已验证的可打印 ASCII 8×16 行打包点阵。
+        """Read one 8x16 row-packed glyph from the 96-slot ASCII table.
+        从 96 字符 ASCII 表中读取一个 8×16 行打包字模。
         """
         address = self.ascii_glyph_address(code)
         return self.read_bytes(address, ASCII_GLYPH_BYTES)
